@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI CRM</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injected here by components.js -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <div>
+                    <h1 class="page-title">AI Startup CRM</h1>
+                    <p class="text-muted mb-0">Autonomous analytics and relationship insights.</p>
+                </div>
+                <div class="d-flex gap-3">
+                    <a href="leads.html" class="btn btn-primary-neon">
+                        <i class="bi bi-person-plus-fill me-2"></i>Manage Leads
+                    </a>
+                </div>
+            </div>
+
+            <!-- Analytics Widgets -->
+            <div class="row g-4 mb-5">
+                <!-- Widget 1: Pipeline Value -->
+                <div class="col-md-3">
+                    <div class="glass-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="widget-title">Pipeline Value</span>
+                                <h3 class="widget-value" id="val-pipeline-value">$0</h3>
+                            </div>
+                            <div class="widget-icon blue">
+                                <i class="bi bi-currency-dollar"></i>
+                            </div>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.85rem;">
+                            <span class="text-info"><i class="bi bi-arrow-up-right me-1"></i>Active</span> deal volume
+                        </div>
+                    </div>
+                </div>
+                <!-- Widget 2: Win Rate -->
+                <div class="col-md-3">
+                    <div class="glass-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="widget-title">Win Rate</span>
+                                <h3 class="widget-value" id="val-win-rate">0%</h3>
+                            </div>
+                            <div class="widget-icon violet">
+                                <i class="bi bi-trophy"></i>
+                            </div>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.85rem;">
+                            <span class="text-success" id="val-won-lost-counts">0 Won / 0 Lost</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Widget 3: Active Leads -->
+                <div class="col-md-3">
+                    <div class="glass-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="widget-title">Active Leads</span>
+                                <h3 class="widget-value" id="val-active-leads">0</h3>
+                            </div>
+                            <div class="widget-icon pink">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.85rem;">
+                            In-progress negotiations
+                        </div>
+                    </div>
+                </div>
+                <!-- Widget 4: Avg AI Score -->
+                <div class="col-md-3">
+                    <div class="glass-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="widget-title">Avg AI Score</span>
+                                <h3 class="widget-value text-success" id="val-avg-ai-score">0%</h3>
+                            </div>
+                            <div class="widget-icon" style="color: var(--color-success); border-color: rgba(16, 185, 129, 0.3);">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.85rem;">
+                            Average lead conversion health
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row g-4 mb-5">
+                <!-- Monthly Revenue Chart -->
+                <div class="col-lg-8">
+                    <div class="glass-card p-4 h-100">
+                        <h5 class="mb-4 fw-bold text-white"><i class="bi bi-graph-up-arrow text-info me-2"></i>Revenue Forecast & Value Growth</h5>
+                        <div style="position: relative; height: 320px;">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <!-- Lead Sources Doughnut -->
+                <div class="col-lg-4">
+                    <div class="glass-card p-4 h-100">
+                        <h5 class="mb-4 fw-bold text-white"><i class="bi bi-pie-chart text-violet me-2" style="color: var(--neon-violet);"></i>Leads by Source</h5>
+                        <div style="position: relative; height: 320px;" class="d-flex align-items-center justify-content-center">
+                            <canvas id="sourceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Top Leads and Pipeline Stage Chart -->
+            <div class="row g-4">
+                <!-- Top Scoring Leads -->
+                <div class="col-lg-7">
+                    <div class="glass-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="m-0 fw-bold text-white"><i class="bi bi-stars text-warning me-2"></i>AI Priority Leads</h5>
+                            <span class="badge bg-secondary-subtle text-white">Score > 75%</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent; --bs-table-hover-bg: rgba(255,255,255,0.03);">
+                                <thead>
+                                    <tr class="text-muted" style="font-size: 0.8rem; border-bottom: 1px solid var(--border-color);">
+                                        <th scope="col" class="pb-3 px-0 border-0">LEAD</th>
+                                        <th scope="col" class="pb-3 border-0">VALUE</th>
+                                        <th scope="col" class="pb-3 border-0">AI INSIGHT</th>
+                                        <th scope="col" class="pb-3 text-end px-0 border-0">HEALTH</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-leads-tbody">
+                                    <!-- Rendered dynamically by dashboard.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pipeline Bar Chart -->
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 h-100">
+                        <h5 class="mb-4 fw-bold text-white"><i class="bi bi-bar-chart-steps text-pink me-2" style="color: var(--neon-pink);"></i>Pipeline Stage Funnel</h5>
+                        <div style="position: relative; height: 280px;">
+                            <canvas id="pipelineFunnelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- DB State Manager -->
+    <script src="js/state.js"></script>
+    <!-- Components Injector -->
+    <script src="js/components.js"></script>
+    <!-- Page Logic -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

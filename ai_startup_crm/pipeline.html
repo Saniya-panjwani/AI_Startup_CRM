@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Pipeline | Antigravity AI CRM</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <div>
+                    <h1 class="page-title">Sales Pipeline</h1>
+                    <p class="text-muted mb-0">Drag and drop leads to update status, track pipeline funnel health, and monitor conversion metrics.</p>
+                </div>
+            </div>
+
+            <!-- Kanban Board Grid -->
+            <div class="kanban-board" id="kanban-board-wrapper">
+                
+                <!-- Column 1: New -->
+                <div class="kanban-column" data-status="New">
+                    <div class="kanban-column-header">
+                        <span class="kanban-column-title text-info">
+                            <i class="bi bi-circle"></i>New
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="kanban-column-badge" id="badge-count-new">0</span>
+                            <span class="text-muted small fw-semibold" id="value-sum-new">$0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-cards-container" id="container-new">
+                        <!-- Cards loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 2: Contacted -->
+                <div class="kanban-column" data-status="Contacted">
+                    <div class="kanban-column-header">
+                        <span class="kanban-column-title text-warning">
+                            <i class="bi bi-chat-dots"></i>Contacted
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="kanban-column-badge" id="badge-count-contacted">0</span>
+                            <span class="text-muted small fw-semibold" id="value-sum-contacted">$0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-cards-container" id="container-contacted">
+                        <!-- Cards loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 3: Proposal -->
+                <div class="kanban-column" data-status="Proposal">
+                    <div class="kanban-column-header">
+                        <span class="kanban-column-title text-primary" style="color: var(--neon-blue) !important;">
+                            <i class="bi bi-file-earmark-text"></i>Proposal
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="kanban-column-badge" id="badge-count-proposal">0</span>
+                            <span class="text-muted small fw-semibold" id="value-sum-proposal">$0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-cards-container" id="container-proposal">
+                        <!-- Cards loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 4: Negotiating -->
+                <div class="kanban-column" data-status="Negotiating">
+                    <div class="kanban-column-header">
+                        <span class="kanban-column-title text-light" style="color: #E28CFF !important;">
+                            <i class="bi bi-briefcase"></i>Negotiating
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="kanban-column-badge" id="badge-count-negotiating">0</span>
+                            <span class="text-muted small fw-semibold" id="value-sum-negotiating">$0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-cards-container" id="container-negotiating">
+                        <!-- Cards loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 5: Won -->
+                <div class="kanban-column" data-status="Won">
+                    <div class="kanban-column-header">
+                        <span class="kanban-column-title text-success">
+                            <i class="bi bi-check-circle"></i>Won
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="kanban-column-badge" id="badge-count-won">0</span>
+                            <span class="text-muted small fw-semibold" id="value-sum-won">$0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-cards-container" id="container-won">
+                        <!-- Cards loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Column 6: Lost -->
+                <div class="kanban-column" data-status="Lost">
+                    <div class="kanban-column-header">
+                        <span class="kanban-column-title text-danger">
+                            <i class="bi bi-x-circle"></i>Lost
+                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="kanban-column-badge" id="badge-count-lost">0</span>
+                            <span class="text-muted small fw-semibold" id="value-sum-lost">$0</span>
+                        </div>
+                    </div>
+                    <div class="kanban-cards-container" id="container-lost">
+                        <!-- Cards loaded dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFCANVAS: LEAD DETAIL DRAWER (Reused for card click inspection) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="leadDetailOffcanvas" aria-labelledby="leadDetailOffcanvasLabel" style="background-color: var(--bg-secondary); border-left: 1px solid rgba(138,43,226,0.25); color: var(--text-primary); width: 520px; overflow-y: auto;">
+        <div class="offcanvas-header border-bottom border-secondary-subtle p-4" style="border-color: var(--border-color) !important;">
+            <div class="d-flex align-items-center gap-3">
+                <div id="detail-initials-badge" class="rounded-circle bg-info text-dark fw-bold d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 1.25rem; box-shadow: 0 0 15px var(--neon-blue-glow);">
+                    SC
+                </div>
+                <div>
+                    <h5 id="detail-name" class="offcanvas-title fw-bold text-white mb-0">Sarah Connor</h5>
+                    <span id="detail-company" class="text-muted" style="font-size: 0.9rem;">Cyberdyne Systems</span>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-4">
+            <!-- AI Health & Insight Card -->
+            <div class="glass-card p-3 mb-4" style="border-color: rgba(16, 185, 129, 0.25); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(138, 43, 226, 0.05));">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-white fw-semibold" style="font-size: 0.9rem;"><i class="bi bi-stars text-warning me-2"></i>AI Conversion Insights</span>
+                    <span id="detail-ai-score-badge" class="ai-score-badge high">94%</span>
+                </div>
+                <p id="detail-ai-insight" class="text-muted mb-0" style="font-size: 0.85rem; line-height: 1.5;">
+                    Strong alignment on LLM orchestration. Action required: Finalize proposal pricing structure.
+                </p>
+            </div>
+
+            <!-- Profile Info Grid -->
+            <h6 class="text-white fw-bold mb-3"><i class="bi bi-info-circle text-info me-2"></i>Lead Profile</h6>
+            <div class="row g-3 mb-4 pb-3 border-bottom border-secondary-subtle" style="border-color: var(--border-color) !important;">
+                <div class="col-6">
+                    <span class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Deal Value</span>
+                    <span id="detail-value" class="fw-bold text-info" style="font-size: 1.1rem;">$120,000</span>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Pipeline Stage</span>
+                    <span id="detail-status" class="badge bg-secondary-subtle text-white p-2" style="font-size: 0.8rem;">Proposal</span>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Email Address</span>
+                    <span id="detail-email" class="text-white" style="font-size: 0.85rem;">s.connor@cyberdyne.ai</span>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Phone Number</span>
+                    <span id="detail-phone" class="text-white" style="font-size: 0.85rem;">+1 (555) 019-2834</span>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Lead Source</span>
+                    <span id="detail-source" class="text-white" style="font-size: 0.85rem;">LinkedIn</span>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Created On</span>
+                    <span id="detail-date" class="text-white" style="font-size: 0.85rem;">2026-05-15</span>
+                </div>
+            </div>
+
+            <!-- Tabs for Tasks and Timeline -->
+            <ul class="nav nav-tabs border-0 gap-2 mb-4" id="leadDetailTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link btn-secondary-neon active px-3 py-2 border-0" id="detail-tasks-tab" data-bs-toggle="tab" data-bs-target="#detail-tasks-pane" type="button" role="tab" aria-controls="detail-tasks-pane" aria-selected="true" style="border-radius: 8px;">
+                        <i class="bi bi-check2-square me-2"></i>Tasks
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link btn-secondary-neon px-3 py-2 border-0" id="detail-timeline-tab" data-bs-toggle="tab" data-bs-target="#detail-timeline-pane" type="button" role="tab" aria-controls="detail-timeline-pane" aria-selected="false" style="border-radius: 8px;">
+                        <i class="bi bi-clock-history me-2"></i>Activity Feed
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="leadDetailTabsContent">
+                <!-- Task Pane -->
+                <div class="tab-pane fade show active" id="detail-tasks-pane" role="tabpanel" aria-labelledby="detail-tasks-tab" tabindex="0">
+                    <!-- Inline Add Task Form -->
+                    <form id="detail-add-task-form" class="mb-4 d-flex gap-2">
+                        <input type="text" id="detail-new-task-title" class="form-control form-control-neon py-2" required placeholder="Add a new task for this lead...">
+                        <select id="detail-new-task-priority" class="form-select form-select-neon py-2" style="width: 110px;">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary-neon px-3 py-2"><i class="bi bi-plus-lg"></i></button>
+                    </form>
+
+                    <!-- Task List -->
+                    <div id="detail-task-list">
+                        <!-- Tasks rendered by js -->
+                    </div>
+                </div>
+
+                <!-- Timeline Feed Pane -->
+                <div class="tab-pane fade" id="detail-timeline-pane" role="tabpanel" aria-labelledby="detail-timeline-tab" tabindex="0">
+                    <!-- Inline Activity logger Form -->
+                    <form id="detail-add-log-form" class="mb-4 p-3 glass-card">
+                        <h6 class="text-white mb-3" style="font-size: 0.85rem;"><i class="bi bi-journal-plus text-info me-2"></i>Log Communication Activity</h6>
+                        <div class="row g-2 mb-2">
+                            <div class="col-7">
+                                <input type="text" id="detail-log-desc" class="form-control form-control-neon py-2" required placeholder="e.g. Sent introductory deck...">
+                            </div>
+                            <div class="col-5">
+                                <select id="detail-log-type" class="form-select form-select-neon py-2">
+                                    <option value="Email">Email</option>
+                                    <option value="Call">Call</option>
+                                    <option value="Meeting">Meeting</option>
+                                    <option value="Note">Internal Note</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-neon w-100 py-2 mt-2" style="font-size: 0.85rem;">Record Activity</button>
+                    </form>
+
+                    <!-- Timeline Logger List -->
+                    <div class="timeline-container" id="detail-timeline-list">
+                        <!-- Timeline logs rendered by js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- DB State Manager -->
+    <script src="js/state.js"></script>
+    <!-- Components Injector -->
+    <script src="js/components.js"></script>
+    <!-- Page Logic -->
+    <script src="js/pipeline.js"></script>
+</body>
+</html>
